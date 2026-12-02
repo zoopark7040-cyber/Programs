@@ -23,7 +23,6 @@ const starter = {
   c: '#include <stdio.h>\n\nint main() {\n    char name[100];\n    printf("Enter your name: ");\n    scanf("%99s", name);\n    printf("Hello %s\\n", name);\n    return 0;\n}\n'
 };
 
-
 function createTab(code, language, title = "Untitled program", id = null) {
   const tab = {
     tabId: nextTabId++,
@@ -35,6 +34,7 @@ function createTab(code, language, title = "Untitled program", id = null) {
     output: "Your program output will appear here.",
     status: ""
   };
+
   tabs.push(tab);
   switchTab(tab.tabId);
 }
