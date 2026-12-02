@@ -1,0 +1,133 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Programs - Online Compiler</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+</head>
+<body>
+
+  <!-- PIN Login -->
+  <div id="login" class="screen hidden">
+    <div class="login-card">
+      <div class="logo-mark">⌘</div>
+      <p class="eyebrow">PRIVATE PROGRAM LIBRARY</p>
+      <h1>Programs</h1>
+      <p class="muted">Enter your PIN to continue.</p>
+
+      <form id="loginForm">
+        <label for="pin">Enter your 4-digit PIN</label>
+        <input id="pin" type="password" inputmode="numeric"
+          maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+        <button class="primary wide">Unlock <span>→</span></button>
+        <p id="loginError" class="error"></p>
+        <button type="button" id="cancelLogin" class="secondary wide">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">⌘</span>
+        Programs
+      </div>
+
+      <div class="top-actions">
+        <button id="savedPrograms" class="quiet" title="Saved Programs"
+          aria-label="Open saved programs">
+          <span style="font-size:21px">▣</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <!-- Private Library -->
+      <section id="library" class="panel hidden">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>Saved Programs</h2>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="backCompiler" class="secondary">← Compiler</button>
+            <button id="logout" class="secondary">Lock Library</button>
+          </div>
+        </div>
+
+        <input id="search" class="search"
+          placeholder="Search your programs...">
+
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="python">Python</button>
+          <button class="filter" data-filter="java">Java</button>
+          <button class="filter" data-filter="c">C</button>
+        </div>
+
+        <div id="programList" class="program-list"></div>
+      </section>
+
+      <!-- Compiler -->
+      <section id="compiler" class="panel">
+
+        <div class="editor-toolbar">
+          <div>
+            <p class="eyebrow">CODE EDITOR</p>
+            <h2 id="editorTitle">Untitled program</h2>
+          </div>
+
+          <div class="toolbar-actions">
+            <select id="language" aria-label="Programming language">
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="c">C</option>
+            </select>
+
+            <button id="copy" class="secondary">CY</button>
+            <button id="save" class="primary">Save</button>
+          </div>
+        </div>
+
+        <div id="programTabs" class="program-tabs"></div>
+        <div id="editor"></div>
+
+        <section class="console-wrap">
+
+          <div class="console-head">
+            <button id="clearConsole" class="secondary">Clear</button>
+          </div>
+
+          <p class="console-help">
+            Enter program input below. Select Run to execute your code.
+          </p>
+
+          <textarea id="stdin" class="console-input"
+            placeholder="Enter program input here..."></textarea>
+
+          <div class="run-row">
+            <button id="run" class="primary">▶ Run</button>
+            <span id="runStatus" class="muted"></span>
+          </div>
+
+          <pre id="output" class="output" aria-live="polite">Your program output will appear here.</pre>
+
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
