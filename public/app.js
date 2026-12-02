@@ -23,17 +23,78 @@ const starter = {
   c: '#include <stdio.h>\n\nint main() {\n    char name[100];\n    printf("Enter your name: ");\n    scanf("%99s", name);\n    printf("Hello %s\\n", name);\n    return 0;\n}\n'
 };
 
-function createTab(code, language, title = "Untitled program", id = null) {
-  const tab = {
-    tabId: nextTabId++,
-    code,
-    language,
-    title,
-    savedId: id,
-    stdin: "",
-    output: "Your program output will appear here.",
-    status: ""
-  };
+
+function renderPrograms() {
+  const query = $("search").value.toLowerCase();
+
+  const list = programs.filter(program =>
+    (activeFilter === "all" || program.language === activeFilter) &&
+    `${program.title} ${program.category}`.toLowerCase().includes(query)
+  );
+
+  $("programList").innerHTML = "";
+
+  if (!list.length) {
+    $("programList").innerHTML =
+      '<div class="empty">No saved programs found.</div>';
+    return;
+  }
+
+  list.forEach(program => {
+    const element = document.createElement("div");
+    element.className = "program-card";
+
+    const title = document.createElement("strong");
+    title.textContent = program.title;
+
+    const meta = document.createElement("small");
+    meta.textContent =
+      `${program.language.toUpperCase()} · ${program.category || "General"}`;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.type = "button";
+    deleteButton.style.marginTop = "10px";
+
+    deleteButton.onclick = async event => {
+      event.stopPropagation();
+
+      if (!confirm(`Are you sure you want to delete "${program.title}"?`)) {
+        return;
+      }
+
+      try {
+        await api("/api/programs/" + program._id, {
+          method: "DELETE"
+        });
+
+        programs = programs.filter(
+          item => item._id !== program._id
+        );
+
+        renderPrograms();
+        toast("Program deleted successfully.");
+      } catch (error) {
+        toast(error.message);
+      }
+    };
+
+    element.append(title, meta, deleteButton);
+
+    element.onclick = () => {
+      showApp();
+      createTab(
+        program.code,
+        program.language,
+        program.title,
+        program._id
+      );
+    };
+
+    $("programList").append(element);
+  });
+}
+
 
   tabs.push(tab);
   switchTab(tab.tabId);
